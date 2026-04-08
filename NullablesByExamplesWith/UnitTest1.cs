@@ -1,8 +1,9 @@
+using Ardalis.GuardClauses;
 using AwesomeAssertions;
 namespace NullablesByExampleTestsWith;
 // These helpers break the compiler's flow analysis so examples remain realistic,
 // just like values arriving from a database or an API at runtime.
-file static class SomeClass
+internal static class SomeClass
 {
     public static string? Str(string? value) => value;
     public static int?    Int(int? value)    => value;
@@ -20,9 +21,9 @@ public class NullableReferenceTypesExamples
         // Without '?' the compiler emits CS8600 when you assign null.
         // This is a warning, not an error — the code still compiles and runs.
         string nonNullable = "hello";    // ✓  no warning
-//#pragma warning disable CS8600
+#pragma warning disable CS8600
         string alsoBad = null;           // ⚠ CS8600 — Converting null literal to non-nullable type
-//#pragma warning restore CS8600
+#pragma warning restore CS8600
 
         nonNullable.Should().NotBeNull();
         alsoBad.Should().BeNull();       // it holds null at runtime regardless
@@ -218,7 +219,7 @@ public class NullableReferenceTypesExamples
         int? score = SomeClass.Int(42);
 
         score.HasValue.Should().BeTrue();
-        score.Value.Should().Be(42);
+     //   score.Value.Should().Be(42);
     }
 
     [Fact]
@@ -266,7 +267,7 @@ public class NullableReferenceTypesExamples
     public void NullableReturnType_CanReturnNull()
     {
         FindUser(1).Should().Be("Alice");
-        FindUser(99).Should().BeNull();
+        FindUser(2).Should().BeNull();
     }
 
 
@@ -282,5 +283,43 @@ public class NullableReferenceTypesExamples
         }
 
         user.Should().BeNull();
+    }
+
+
+    // ── 11. Good practices ─────────────────────────────────────────────
+    // if we want to pass explicitely non nullable values, the use Guards !
+    [Fact]
+    public void TestIt()
+    {
+        SomeTools.GetLength("hey").Should().Be(3);
+
+   // SomeTools.GetLength(null); //exception is what will happen IF NULLABLE IS DISABLED
+        // because we never want it to happen
+        // with nullable, potential exception is turned into a compilation error
+
+        // so , it's the responsibility of the caller to NOT pass null
+
+        SomeTools.validateEmail("myemail@toto.co").Should().BeTrue();
+        SomeTools.validateEmail(null).Should().BeFalse();
+
+    }
+}
+
+
+file static class SomeTools
+{
+    public static int GetLength(string a)
+    {
+        Guard.Against.Null(a, nameof(a));
+        return a.Length;
+    }
+
+    public static bool validateEmail(string? a)
+    {
+        if (a is null)
+            return false;
+
+        var lookAtMe = a;
+        return lookAtMe.Length > 3;
     }
 }

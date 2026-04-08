@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Ardalis.GuardClauses;
 
 namespace NullablesByExamplesWithout;
 
@@ -106,12 +107,28 @@ public class UnitTestWhithoutNullables
     }
 
     [Fact]
-    public void Without_Nullables_NullReturn_SafeWithGuard()
+    public void Without_Nullables_NullReturn_ManualGuard()
     {
         string user = FindUser(99);
 
         string display = user ?? "Unknown"; // you must remember to do this yourself
 
         Assert.Equal("Unknown", display);
+    }
+
+    [Fact]
+    public void Without_Nullables_NullReturn_SafeWithGuard()
+    {
+        string user = FindUser(99);
+
+        string display = DisplayUser (  user); // you must remember to do this yourself
+
+
+    }
+
+    private string DisplayUser(string a)
+    {
+        Guard.Against.Null(a, nameof(a));
+        return "hello "+ a;
     }
 }
