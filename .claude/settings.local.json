@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('hooks', {}\\), indent=2\\)\\)\")",
+      "Bash(dotnet new webapi:*)",
+      "Bash(dotnet new xunit:*)",
+      "Bash(dotnet add:*)",
+      "Bash(dotnet sln:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet csharp:*)",
+      "Read(//usr/local/share/dotnet/**)",
+      "Bash(xargs -I{} sh -c 'strings {} 2>/dev/null | grep -l \"TryHandleAsync\"')",
+      "Read(//private/tmp/**)",
+      "Bash(dotnet script:*)",
+      "Bash(dotnet-script CheckSig.cs)"
+    ]
+  }
+}

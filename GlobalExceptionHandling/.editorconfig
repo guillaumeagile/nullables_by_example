@@ -1,0 +1,19 @@
+root = true
+
+[*.cs]
+# ── CS8073 ────────────────────────────────────────────────────────────────────
+# "The result of the expression is always 'false' since a value of a
+#  non-nullable type is never equal to 'null'."
+#
+# Fires when you write a defensive null-check on a non-nullable parameter, e.g.:
+#   if (httpContext is null) ...   ← HttpContext is non-nullable → always false
+#   if (exception is null)  ...   ← Exception  is non-nullable → always false
+#
+# This is an IDE-only diagnostic (Roslyn language service).
+# 'dotnet build' does NOT emit CS8073 — it is not part of the batch compiler.
+# EnforceCodeStyleInBuild=true has no effect on it either.
+#
+# What you CAN do:
+#   - See it as a squiggle in Rider / Visual Studio / VS Code (OmniSharp)
+#   - The IDE respects the severity set here:
+dotnet_diagnostic.CS8073.severity = warning

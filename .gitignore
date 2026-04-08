@@ -1,5 +1,41 @@
+# Build outputs
 bin/
 obj/
+
+# NuGet
 /packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Test results & coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# .NET tools & user-specific
+*.user
+*.suo
+.vs/
+launchSettings.json
+
+# Rider / ReSharper
+.idea/
+.idea/**/.idea.iml
 riderModule.iml
 /_ReSharper.Caches/
+*.DotSettings.user
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store
