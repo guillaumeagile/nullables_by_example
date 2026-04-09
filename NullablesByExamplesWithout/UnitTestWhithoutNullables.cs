@@ -128,7 +128,7 @@ public class UnitTestWhithoutNullables
 
     private string DisplayUser(string a)
     {
-        Guard.Against.Null(a, nameof(a));
-        return "hello "+ a;
+      //  Guard.Against.Null(a, nameof(a));
+      return "hello " + a.ToUpper();
     }
 }
