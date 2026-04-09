@@ -1,5 +1,6 @@
 using Ardalis.GuardClauses;
 using AwesomeAssertions;
+
 namespace NullablesByExampleTestsWith;
 // These helpers break the compiler's flow analysis so examples remain realistic,
 // just like values arriving from a database or an API at runtime.

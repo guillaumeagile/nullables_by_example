@@ -49,6 +49,8 @@ public class GlobalExceptionApiHandler(ILogger<GlobalExceptionApiHandler> logger
         // IProblemDetailsService. Remove the guard and you get CS8602.
         if (httpContext.RequestServices.GetService<IProblemDetailsService>() is
             { } problemDetailsService)
+         // Not null (the { } pattern matches any non-null object)
+         // Binds the non-null value to problemDetailsService which is typed as IProblemDetailsService (non-nullable)
         {
             var title  = "Unexpected error";
             var detail = exception.Message;
